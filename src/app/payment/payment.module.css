@@ -1,0 +1,1032 @@
+.paymentPage {
+  min-height: calc(100vh - 80px);
+  background: linear-gradient(135deg, #e6f0ff 0%, #ffffff 100%);
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.paymentPage::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(#0066ff 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-primary);
+  font-weight: 500;
+  margin-bottom: 2rem;
+  transition: color 0.3s;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: var(--color-primary-dark);
+}
+
+.paymentContainer {
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.paymentHeader {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+  padding: 2rem;
+  position: relative;
+}
+
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: white;
+  text-decoration: none;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.backButton:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: white; /* Ensure text stays white on hover */
+  transform: translateX(-2px);
+}
+
+.backButton:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+  color: white; /* Ensure text stays white on focus */
+}
+
+.backButton:active {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white; /* Ensure text stays white when active */
+  transform: translateX(0);
+}
+
+.backIcon {
+  font-size: 0.875rem;
+}
+
+/* Error page back button */
+.errorBackButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.25);
+}
+
+.errorBackButton:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  color: white; /* Ensure text stays white on hover */
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.errorBackButton:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  color: white; /* Ensure text stays white on focus */
+}
+
+.errorBackButton:active {
+  background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+  color: white; /* Ensure text stays white when active */
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+}
+
+/* Force text color to prevent inheritance issues */
+.errorBackButton,
+.errorBackButton *,
+.errorBackButton:hover,
+.errorBackButton:hover *,
+.errorBackButton:focus,
+.errorBackButton:focus *,
+.errorBackButton:active,
+.errorBackButton:active * {
+  color: white !important;
+}
+
+.pageTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.reportSummary {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 1rem;
+  font-size: 0.875rem;
+}
+
+.reportSummary p {
+  margin: 0.25rem 0;
+}
+
+.mainContent {
+  padding: 2rem;
+}
+
+.customerInfoSection,
+.paymentSection {
+  margin-bottom: 2rem;
+}
+
+.sectionTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.customerForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.continueButton {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.continueButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  color: white; /* Ensure text stays white on hover */
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.continueButton:focus:not(:disabled) {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  color: white; /* Ensure text stays white on focus */
+}
+
+.continueButton:active:not(:disabled) {
+  background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+  color: white; /* Ensure text stays white when active */
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.3);
+}
+
+.continueButton:disabled {
+  background: #9ca3af;
+  color: #ffffff; /* Ensure disabled text is visible */
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.7;
+}
+
+/* Force text color to prevent inheritance issues */
+.continueButton,
+.continueButton *,
+.continueButton:hover,
+.continueButton:hover *,
+.continueButton:focus,
+.continueButton:focus *,
+.continueButton:active,
+.continueButton:active *,
+.continueButton:disabled,
+.continueButton:disabled * {
+  color: white !important;
+}
+
+.paymentDetails {
+  padding: 2rem;
+}
+
+.paymentTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #1f2937;
+  position: relative;
+  display: inline-block;
+}
+
+.paymentTitle::after {
+  content: '';
+  position: absolute;
+  bottom: -0.5rem;
+  left: 0;
+  width: 3rem;
+  height: 0.25rem;
+  background: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+  border-radius: 0.125rem;
+}
+
+.errorMessage {
+  background-color: #fff2f2;
+  border: 1px solid #ffcaca;
+  border-left: 4px solid #d32f2f;
+  border-radius: 8px;
+  color: #d32f2f;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  animation: fadeIn 0.3s ease-out forwards, shake 0.5s ease-in-out;
+  box-shadow: 0 2px 8px rgba(211, 47, 47, 0.1);
+}
+
+.errorMessage::before {
+  content: '⚠️';
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+  20%, 40%, 60%, 80% { transform: translateX(2px); }
+}
+
+.waitTimeMessage {
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid #eaeaea;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.waitTimeMessage:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.waitTimeIcon {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.paymentForm {
+  margin-top: 2rem;
+}
+
+.formGroup {
+  margin-bottom: 1.25rem;
+}
+
+.formRow {
+  display: flex;
+  gap: 1rem;
+}
+
+.formRow .formGroup {
+  flex: 1;
+}
+
+.formLabel {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+.formInput {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: white;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.formInput:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.1);
+}
+
+.formInput:disabled {
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.cardNumberInput {
+  position: relative;
+}
+
+.cardIcon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+}
+
+.cardNumberInput .formInput {
+  padding-left: 2.5rem;
+}
+
+.payButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 0.875rem;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0, 0, 0.2, 1);
+  margin-top: 1.5rem;
+  box-shadow: 0 4px 14px 0 rgba(0, 102, 255, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.payButton:hover:not(:disabled) {
+  background-color: var(--color-primary-dark);
+  color: white; /* Ensure text stays white on hover */
+  box-shadow: 0 6px 20px 0 rgba(0, 102, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.payButton:focus:not(:disabled) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  color: white; /* Ensure text stays white on focus */
+}
+
+.payButton:active:not(:disabled) {
+  background-color: #0052cc;
+  color: white; /* Ensure text stays white when active */
+  transform: translateY(0);
+  box-shadow: 0 2px 8px 0 rgba(0, 102, 255, 0.3);
+}
+
+.payButton:disabled {
+  background-color: #9ca3af;
+  color: #ffffff; /* Ensure disabled text is visible */
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.7;
+}
+
+/* Force text color to prevent inheritance issues */
+.payButton,
+.payButton *,
+.payButton:hover,
+.payButton:hover *,
+.payButton:focus,
+.payButton:focus *,
+.payButton:active,
+.payButton:active *,
+.payButton:disabled,
+.payButton:disabled * {
+  color: white !important;
+}
+
+.securePayment {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.paymentMethodSelector {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.paymentMethodOption {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: white;
+  color: #374151; /* Ensure text color is defined */
+}
+
+.paymentMethodOption:hover {
+  border-color: var(--color-primary);
+  background-color: rgba(0, 102, 255, 0.05);
+  color: #1f2937; /* Ensure text stays dark on hover */
+  box-shadow: 0 2px 8px rgba(0, 102, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.paymentMethodOption:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  color: #1f2937; /* Ensure text stays dark on focus */
+}
+
+.paymentMethodOption.selected {
+  border-color: var(--color-primary);
+  background-color: rgba(0, 102, 255, 0.1);
+  color: #1f2937; /* Ensure text stays dark when selected */
+  box-shadow: 0 2px 8px rgba(0, 102, 255, 0.15);
+}
+
+.paymentMethodIcon {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-primary);
+}
+
+.customerInfoSection {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eaeaea;
+}
+
+.loadingContainer,
+.errorContainer,
+.successContainer {
+  max-width: 500px;
+  margin: 4rem auto;
+  padding: 2rem;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.1);
+  text-align: center;
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.successContainer {
+  padding: 3rem 2rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Enhanced form validation styles */
+.formInput.valid {
+  border-color: var(--color-success);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2310b981' viewBox='0 0 16 16'%3E%3Cpath d='M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+  padding-right: 2.5rem;
+}
+
+.formInput.invalid {
+  border-color: var(--color-error);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23ef4444' viewBox='0 0 16 16'%3E%3Cpath d='M8 0a8 8 0 100 16A8 8 0 008 0zm0 14.5a6.5 6.5 0 110-13 6.5 6.5 0 010 13zm0-11a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 018 3.5zm0 8a1 1 0 100-2 1 1 0 000 2z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+  padding-right: 2.5rem;
+}
+
+.formInput.invalid:focus {
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+}
+
+.formFeedback {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.formFeedback.invalid {
+  color: var(--color-error);
+}
+
+.formFeedback.valid {
+  color: var(--color-success);
+}
+
+/* Card type icon styles */
+.cardTypeIcon {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  z-index: 2;
+}
+
+.cardNumberInput.hasCardType .formInput {
+  padding-right: 3rem;
+}
+
+/* CVV tooltip styles */
+.cvvInputContainer {
+  position: relative;
+}
+
+.cvvTooltip {
+  position: absolute;
+  top: -0.5rem;
+  right: 0;
+  transform: translateY(-100%);
+  background-color: var(--color-gray-800);
+  color: white;
+  padding: 0.5rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  z-index: 10;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.cvvTooltip.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.cvvTooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  right: 1rem;
+  border: 5px solid transparent;
+  border-top-color: var(--color-gray-800);
+}
+
+.cvvInfoIcon {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-gray-400);
+  cursor: help;
+  z-index: 2;
+}
+
+.cvvInfoIcon:hover {
+  color: var(--color-primary);
+}
+
+/* Order summary styles */
+.orderSummary {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.orderSummaryTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--color-gray-800);
+}
+
+.orderItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.orderItem:last-child {
+  border-bottom: none;
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: var(--color-gray-800);
+}
+
+.orderItemLabel {
+  color: var(--color-gray-600);
+}
+
+.orderItemValue {
+  font-weight: 500;
+  color: var(--color-gray-800);
+}
+
+/* Terms and conditions checkbox */
+.termsCheckbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.termsCheckbox input[type="checkbox"] {
+  margin-top: 0.125rem;
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--color-primary);
+}
+
+.termsText {
+  font-size: 0.875rem;
+  color: var(--color-gray-600);
+  line-height: 1.5;
+}
+
+.termsText a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.termsText a:hover {
+  text-decoration: underline;
+}
+
+.termsError {
+  color: var(--color-error);
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+}
+
+/* Security badges */
+.securityBadges {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.securityBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-gray-600);
+}
+
+.securityIcon {
+  color: var(--color-success);
+}
+
+/* Enhanced loading states */
+.processingOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.processingContent {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.processingSpinner {
+  font-size: 2rem;
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+
+.processingText {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--color-gray-800);
+  margin-bottom: 0.5rem;
+}
+
+.processingSubtext {
+  font-size: 0.875rem;
+  color: var(--color-gray-600);
+}
+
+@media (max-width: 640px) {
+  .formRow {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .securityBadges {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .orderSummary {
+    margin-bottom: 1rem;
+  }
+
+  .termsCheckbox {
+    padding: 0.75rem;
+  }
+}
+
+/* Redirecting Section Styles */
+.redirectingSection {
+  margin-top: 2rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.redirectingContainer {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+  border-radius: 16px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.redirectingSpinner {
+  font-size: 3rem;
+  color: #3b82f6;
+  margin-bottom: 1.5rem;
+  animation: spin 1s linear infinite;
+}
+
+.redirectingTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 1rem;
+}
+
+.redirectingMessage {
+  font-size: 1rem;
+  color: #6b7280;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.redirectingContainer .securityBadges {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+.redirectingContainer .securityBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #1d4ed8;
+}
+
+.redirectingContainer .securityIcon {
+  color: #3b82f6;
+  font-size: 1rem;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* High contrast mode support for buttons */
+@media (prefers-contrast: high) {
+  .continueButton,
+  .payButton,
+  .errorBackButton {
+    border: 2px solid currentColor;
+  }
+
+  .continueButton:hover:not(:disabled),
+  .payButton:hover:not(:disabled),
+  .errorBackButton:hover {
+    border-color: currentColor;
+  }
+
+  .backButton {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+
+  .backButton:hover {
+    border-color: rgba(255, 255, 255, 0.8);
+  }
+
+  .paymentMethodOption {
+    border-width: 2px;
+  }
+
+  .paymentMethodOption:hover,
+  .paymentMethodOption.selected {
+    border-width: 3px;
+  }
+}
+
+/* Reduced motion support for buttons */
+@media (prefers-reduced-motion: reduce) {
+  .continueButton,
+  .payButton,
+  .errorBackButton,
+  .backButton,
+  .paymentMethodOption {
+    transition: none;
+  }
+
+  .continueButton:hover:not(:disabled),
+  .payButton:hover:not(:disabled),
+  .errorBackButton:hover,
+  .backButton:hover,
+  .paymentMethodOption:hover {
+    transform: none;
+  }
+}
+
+/* Ensure button text is always readable */
+.continueButton,
+.payButton,
+.errorBackButton {
+  text-shadow: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Force color inheritance prevention */
+.continueButton *,
+.payButton *,
+.errorBackButton * {
+  color: inherit;
+}
+
+.backButton *,
+.paymentMethodOption * {
+  color: inherit;
+}
+
+/* Dark mode styles */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

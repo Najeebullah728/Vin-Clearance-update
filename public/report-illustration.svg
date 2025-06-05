@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Shapes -->
+  <circle cx="200" cy="150" r="120" fill="#E8F5E9" opacity="0.5"/>
+  
+  <!-- Report Document -->
+  <rect x="120" y="60" width="120" height="160" rx="8" fill="white" stroke="#333333" stroke-width="3"/>
+  <rect x="130" y="80" width="100" height="10" rx="2" fill="#E0E0E0"/>
+  <rect x="130" y="100" width="100" height="10" rx="2" fill="#E0E0E0"/>
+  <rect x="130" y="120" width="100" height="10" rx="2" fill="#E0E0E0"/>
+  <rect x="130" y="140" width="100" height="10" rx="2" fill="#E0E0E0"/>
+  <rect x="130" y="160" width="100" height="10" rx="2" fill="#E0E0E0"/>
+  <rect x="130" y="180" width="60" height="10" rx="2" fill="#E0E0E0"/>
+  
+  <!-- Report Title -->
+  <rect x="140" y="50" width="80" height="20" rx="4" fill="#4CAF50"/>
+  <text x="150" y="65" font-family="Arial" font-size="10" font-weight="bold" fill="white">VEHICLE HISTORY REPORT</text>
+  
+  <!-- Shield -->
+  <path d="M90 130C90 110 105 100 120 100C135 100 150 110 150 130C150 160 120 180 120 180C120 180 90 160 90 130Z" fill="#4CAF50"/>
+  <path d="M95 130C95 115 107.5 105 120 105C132.5 105 145 115 145 130C145 155 120 172.5 120 172.5C120 172.5 95 155 95 130Z" fill="white"/>
+  <path d="M120 115L125 125H135L127.5 132.5L130 142.5L120 137.5L110 142.5L112.5 132.5L105 125H115L120 115Z" fill="#4CAF50"/>
+  
+  <!-- Checkmark -->
+  <circle cx="120" cy="130" r="15" fill="#4CAF50"/>
+  <path d="M110 130L118 138L130 123" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Car -->
+  <path d="M280 180C280 180 290 170 310 170C330 170 340 180 340 180L335 200H285L280 180Z" fill="#FF3D00"/>
+  <path d="M285 200H335V220C335 225 330 230 325 230H295C290 230 285 225 285 220V200Z" fill="#FF3D00"/>
+  <rect x="290" y="210" width="10" height="5" rx="2.5" fill="#333333"/>
+  <rect x="320" y="210" width="10" height="5" rx="2.5" fill="#333333"/>
+  <path d="M285 200C285 200 275 190 275 185C275 180 280 180 280 180H340C340 180 345 180 345 185C345 190 335 200 335 200H285Z" fill="#FF3D00"/>
+  <rect x="290" y="185" width="40" height="10" rx="2" fill="#B3E5FC"/>
+  
+  <!-- Connecting Lines -->
+  <path d="M150 130H170" stroke="#BDBDBD" stroke-width="2" stroke-dasharray="4 2"/>
+  <path d="M240 130H270" stroke="#BDBDBD" stroke-width="2" stroke-dasharray="4 2"/>
+  
+  <!-- Document with Checkmark -->
+  <rect x="170" y="100" width="70" height="90" rx="4" fill="white" stroke="#BDBDBD" stroke-width="2"/>
+  <rect x="180" y="110" width="50" height="5" rx="1" fill="#E0E0E0"/>
+  <rect x="180" y="120" width="50" height="5" rx="1" fill="#E0E0E0"/>
+  <rect x="180" y="130" width="50" height="5" rx="1" fill="#E0E0E0"/>
+  <rect x="180" y="140" width="50" height="5" rx="1" fill="#E0E0E0"/>
+  <rect x="180" y="150" width="30" height="5" rx="1" fill="#E0E0E0"/>
+  <circle cx="205" cy="170" r="10" fill="#4CAF50"/>
+  <path d="M200 170L203 173L210 165" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

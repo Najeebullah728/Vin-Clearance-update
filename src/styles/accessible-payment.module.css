@@ -1,0 +1,341 @@
+/* Accessible Payment Form Styles - WCAG 2.1 AA Compliant */
+
+/* Screen reader only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Show screen reader content when focused */
+.sr-only:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0.5rem 1rem;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  background-color: #059669;
+  color: white;
+  border-radius: 0.375rem;
+  z-index: 50;
+}
+
+/* Skip to content link */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: #059669;
+  color: white;
+  padding: 8px;
+  text-decoration: none;
+  border-radius: 4px;
+  z-index: 1000;
+  transition: top 0.3s;
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+
+/* High contrast focus indicators */
+.accessible-input:focus {
+  outline: 3px solid #059669;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
+}
+
+/* Error state with high contrast */
+.error-input {
+  border-color: #dc2626 !important;
+  background-color: #fef2f2 !important;
+  box-shadow: 0 0 0 1px #dc2626;
+}
+
+.error-input:focus {
+  outline: 3px solid #dc2626;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+/* Success state */
+.success-input {
+  border-color: #059669 !important;
+  background-color: #f0fdf4 !important;
+}
+
+/* Button accessibility enhancements */
+.accessible-button {
+  position: relative;
+  transition: all 0.2s ease-in-out;
+  min-height: 44px; /* WCAG minimum touch target size */
+  min-width: 44px;
+}
+
+.accessible-button:focus {
+  outline: 3px solid #059669;
+  outline-offset: 2px;
+  transform: scale(1.02);
+}
+
+.accessible-button:active {
+  transform: scale(0.98);
+}
+
+.accessible-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Loading state accessibility */
+.loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Form fieldset styling */
+.accessible-fieldset {
+  border: 2px solid #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+.accessible-fieldset legend {
+  padding: 0 0.5rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+/* Label enhancements */
+.accessible-label {
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.25rem;
+  display: block;
+}
+
+.required-indicator {
+  color: #dc2626;
+  font-weight: bold;
+  margin-left: 0.25rem;
+}
+
+/* Error message styling */
+.error-message {
+  color: #dc2626;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.error-icon {
+  flex-shrink: 0;
+}
+
+/* Help text styling */
+.help-text {
+  color: #6b7280;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+/* Security badge styling */
+.security-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  color: #166534;
+}
+
+/* Accessibility announcement region */
+.announcement-region {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .accessible-input {
+    border-width: 2px;
+  }
+  
+  .accessible-button {
+    border-width: 2px;
+    border-color: currentColor;
+  }
+  
+  .error-input {
+    border-width: 3px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .accessible-button,
+  .loading-spinner,
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .accessible-fieldset {
+    border-color: #4b5563;
+    background-color: #1f2937;
+  }
+  
+  .accessible-label {
+    color: #f9fafb;
+  }
+  
+  .help-text {
+    color: #9ca3af;
+  }
+}
+
+/* Focus management */
+.focus-trap {
+  position: relative;
+}
+
+.focus-trap:focus-within {
+  outline: 2px solid #059669;
+  outline-offset: 2px;
+}
+
+/* Card number formatting */
+.card-input {
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.1em;
+}
+
+/* Payment form specific styles */
+.payment-form {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.payment-section {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  background-color: #ffffff;
+}
+
+.payment-section:focus-within {
+  border-color: #059669;
+  box-shadow: 0 0 0 1px #059669;
+}
+
+/* Order summary accessibility */
+.order-summary {
+  position: sticky;
+  top: 2rem;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+}
+
+.order-summary h2 {
+  margin-bottom: 1rem;
+  color: #111827;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* Progress indicator */
+.progress-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.progress-step {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.progress-step.active {
+  background-color: #059669;
+  color: white;
+}
+
+.progress-step.completed {
+  background-color: #10b981;
+  color: white;
+}
+
+.progress-step.pending {
+  background-color: #e5e7eb;
+  color: #6b7280;
+}
+
+/* Responsive design for accessibility */
+@media (max-width: 768px) {
+  .payment-form {
+    padding: 1rem;
+  }
+  
+  .payment-section {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .accessible-button {
+    min-height: 48px; /* Larger touch targets on mobile */
+    font-size: 1rem;
+  }
+}
+
+/* Print styles for accessibility */
+@media print {
+  .accessible-button,
+  .loading-spinner {
+    display: none;
+  }
+  
+  .payment-form {
+    background: white;
+    color: black;
+  }
+}

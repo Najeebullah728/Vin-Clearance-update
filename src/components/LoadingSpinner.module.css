@@ -1,0 +1,109 @@
+.spinnerContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Screen reader only text - visually hidden but accessible to screen readers */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.spinner {
+  position: relative;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: transparent;
+  animation: spin 1s linear infinite;
+}
+
+.spinnerSm {
+  width: 20px;
+  height: 20px;
+  border-width: 2px;
+}
+
+.spinnerMd {
+  width: 32px;
+  height: 32px;
+  border-width: 3px;
+}
+
+.spinnerLg {
+  width: 48px;
+  height: 48px;
+  border-width: 4px;
+}
+
+.spinnerPrimary {
+  border-top-color: var(--color-primary);
+}
+
+.spinnerSecondary {
+  border-top-color: var(--color-secondary);
+}
+
+.spinnerWhite {
+  border-top-color: white;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Pulse effect */
+.spinner::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  border-radius: 50%;
+  animation: pulse 2s ease-out infinite;
+  opacity: 0;
+}
+
+.spinnerPrimary::before {
+  border: 2px solid rgba(0, 102, 255, 0.3);
+}
+
+.spinnerSecondary::before {
+  border: 2px solid rgba(255, 230, 0, 0.3);
+}
+
+.spinnerWhite::before {
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+
+

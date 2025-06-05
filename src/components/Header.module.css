@@ -1,0 +1,92 @@
+.header {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.headerScrolled {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+.logo {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.logo:hover {
+  transform: translateY(-2px);
+}
+
+.logo::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+  transform: scaleX(0);
+  transform-origin: bottom right;
+  transition: transform 0.3s ease-out;
+}
+
+.logo:hover::before {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+.logoText {
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.logoHighlight {
+  position: relative;
+  z-index: 1;
+}
+
+.logoHighlight::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 8px;
+  bottom: 2px;
+  left: 0;
+  z-index: -1;
+  background-color: rgba(255, 230, 0, 0.3);
+  transition: height 0.2s ease;
+}
+
+.logo:hover .logoHighlight::after {
+  height: 100%;
+}
+
+.mobileMenuButton {
+  transition: transform 0.3s ease;
+}
+
+.mobileMenuButton:hover {
+  transform: rotate(90deg);
+}
+
+.mobileNav {
+  transform-origin: top;
+  animation: slideDown 0.3s ease forwards;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+
+

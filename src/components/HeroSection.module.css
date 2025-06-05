@@ -1,0 +1,127 @@
+.heroSection {
+  position: relative;
+  overflow: hidden;
+}
+
+.heroSection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230066ff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+}
+
+.heroTitle {
+  position: relative;
+  display: inline-block;
+}
+
+.heroTitle span {
+  position: relative;
+  display: inline-block;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.heroTitle span:hover {
+  transform: translateY(-5px);
+}
+
+.heroDescription {
+  max-width: 540px;
+  line-height: 1.8;
+}
+
+.searchForm {
+  position: relative;
+}
+
+.searchForm::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  background: linear-gradient(135deg, rgba(0, 102, 255, 0.1), rgba(255, 230, 0, 0.1));
+  border-radius: 12px;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.searchForm:hover::before {
+  opacity: 1;
+}
+
+.inputWrapper {
+  position: relative;
+}
+
+.inputField {
+  transition: all 0.3s ease;
+}
+
+.inputField:focus {
+  transform: translateY(-2px);
+}
+
+.searchButton {
+  position: relative;
+  overflow: hidden;
+}
+
+.searchButton::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0));
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.searchButton:hover::after {
+  transform: translateX(100%);
+}
+
+.imageWrapper {
+  position: relative;
+}
+
+.blobAnimation {
+  filter: blur(40px);
+  opacity: 0.7;
+  mix-blend-mode: multiply;
+  transition: all 3s ease-in-out;
+}
+
+.imageWrapper:hover .blobAnimation {
+  transform: scale(1.1);
+}
+
+.heroImage {
+  transition: all 0.5s ease;
+  transform-origin: center;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
+}
+
+.imageWrapper:hover .heroImage {
+  transform: scale(1.05) rotate(2deg);
+}
+
+/* Dark mode styles */
+
+
+
+

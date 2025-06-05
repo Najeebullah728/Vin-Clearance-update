@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="50" viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg">
+  <title>VIN Clearance Logo - Footer</title>
+  
+  <!-- Car silhouette with flowing lines - footer version -->
+  <g id="car-design">
+    <!-- Main car body - flowing yellow curves -->
+    <path d="M5 22 Q20 15 40 17 Q60 19 80 16 Q90 15 95 17 L95 25 Q90 27 80 26 Q60 25 40 27 Q20 29 5 25 Z" 
+          fill="#FFD700" opacity="0.9"/>
+    
+    <!-- Secondary flowing line - blue -->
+    <path d="M7 25 Q22 20 42 22 Q62 25 82 21 Q92 20 93 22 L93 30 Q92 32 82 31 Q62 30 42 32 Q22 34 7 30 Z" 
+          fill="#4A90E2" opacity="0.8"/>
+    
+    <!-- Car window/roof detail -->
+    <path d="M25 20 Q40 17 55 18 Q70 20 80 18 Q85 19 87 20 L87 23 Q85 22 80 22 Q70 24 55 22 Q40 21 25 22 Z" 
+          fill="#4A90E2" opacity="0.9"/>
+    
+    <!-- Front and rear details -->
+    <ellipse cx="15" cy="27" rx="2" ry="3" fill="#4A90E2" opacity="0.6"/>
+    <ellipse cx="85" cy="25" rx="2" ry="3" fill="#4A90E2" opacity="0.8"/>
+  </g>
+  
+  <!-- Text -->
+  <g id="text" font-family="Arial, sans-serif" font-weight="bold">
+    <!-- VIN CLEARANCE -->
+    <text x="105" y="32" font-size="14" fill="#FFFFFF" letter-spacing="1px">
+      VIN CLEARANCE
+    </text>
+  </g>
+</svg>

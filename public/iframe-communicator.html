@@ -1,0 +1,59 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>VIN Clearance - Secure Payment Communicator</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script type="text/javascript">
+        //<![CDATA[
+        function callParentFunction(str) {
+            try {
+                if (str && str.length > 0 && window.parent && window.parent.parent && window.parent.parent.AuthorizeNetIFrame && window.parent.parent.AuthorizeNetIFrame.onReceiveCommunication) {
+                    // Enhanced communication with VIN Clearance payment page
+                    window.parent.parent.AuthorizeNetIFrame.onReceiveCommunication(str);
+
+                    // Log successful communication for debugging
+                    console.log('VIN Clearance: Payment communication successful', str);
+                }
+            } catch (error) {
+                console.error('VIN Clearance: Payment communication error', error);
+            }
+        }
+
+        function receiveMessage(event) {
+            try {
+                if (event && event.data) {
+                    // Enhanced message handling for VIN Clearance
+                    console.log('VIN Clearance: Received payment message', event.data);
+                    callParentFunction(event.data);
+                }
+            } catch (error) {
+                console.error('VIN Clearance: Message handling error', error);
+            }
+        }
+
+        // Enhanced event listener setup
+        if (window.addEventListener) {
+            window.addEventListener("message", receiveMessage, false);
+            window.addEventListener("load", function() {
+                console.log('VIN Clearance: Payment communicator loaded');
+            });
+        } else if (window.attachEvent) {
+            window.attachEvent("onmessage", receiveMessage);
+        }
+
+        // Handle hash-based communication
+        if (window.location.hash && window.location.hash.length > 1) {
+            callParentFunction(window.location.hash.substring(1));
+        }
+        //]]>
+    </script>
+</head>
+<body>
+    <!-- VIN Clearance Enhanced Iframe Communicator for Authorize.Net Accept Hosted -->
+    <div style="display: none;">
+        <p>VIN Clearance Secure Payment Bridge - Version 2.0</p>
+        <p>This page facilitates secure communication between VIN Clearance and Authorize.Net payment systems.</p>
+    </div>
+</body>
+</html>

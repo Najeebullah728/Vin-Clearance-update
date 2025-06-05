@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="500" height="400" viewBox="0 0 500 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Car Body -->
+  <path d="M100 200 L150 140 L350 140 L400 200 L400 240 L100 240 Z" fill="#0066ff" stroke="#333" stroke-width="3"/>
+  
+  <!-- Windows -->
+  <path d="M160 150 L180 190 L320 190 L340 150 Z" fill="#ffffff" stroke="#333" stroke-width="2"/>
+  
+  <!-- Wheels -->
+  <circle cx="150" cy="240" r="30" fill="#333" stroke="#333" stroke-width="2"/>
+  <circle cx="150" cy="240" r="15" fill="#666" stroke="#333" stroke-width="2"/>
+  
+  <circle cx="350" cy="240" r="30" fill="#333" stroke="#333" stroke-width="2"/>
+  <circle cx="350" cy="240" r="15" fill="#666" stroke="#333" stroke-width="2"/>
+  
+  <!-- Headlights -->
+  <rect x="100" y="180" width="20" height="20" rx="5" fill="#ffe600" stroke="#333" stroke-width="2"/>
+  <rect x="380" y="180" width="20" height="20" rx="5" fill="#ffe600" stroke="#333" stroke-width="2"/>
+  
+  <!-- Door -->
+  <path d="M220 190 L220 230 L300 230 L300 190" stroke="#333" stroke-width="2" fill="none"/>
+  <circle cx="290" cy="210" r="5" fill="#666" stroke="#333" stroke-width="1"/>
+  
+  <!-- Document Overlay -->
+  <rect x="250" y="100" width="120" height="160" rx="5" transform="rotate(-10 250 100)" fill="#ffffff" stroke="#333" stroke-width="2"/>
+  <rect x="270" y="120" width="80" height="10" transform="rotate(-10 270 120)" fill="#0066ff"/>
+  <rect x="270" y="140" width="80" height="5" transform="rotate(-10 270 140)" fill="#666"/>
+  <rect x="270" y="150" width="80" height="5" transform="rotate(-10 270 150)" fill="#666"/>
+  <rect x="270" y="160" width="80" height="5" transform="rotate(-10 270 160)" fill="#666"/>
+  <rect x="270" y="170" width="40" height="5" transform="rotate(-10 270 170)" fill="#666"/>
+  
+  <!-- Checkmark -->
+  <circle cx="330" cy="200" r="20" fill="#0066ff" stroke="#0052cc" stroke-width="2"/>
+  <path d="M320 200 L330 210 L345 190" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

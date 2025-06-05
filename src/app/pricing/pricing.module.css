@@ -1,0 +1,69 @@
+.pricingHero {
+  position: relative;
+  overflow: hidden;
+}
+
+.pricingHero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0, 102, 255, 0.1) 0%, rgba(255, 230, 0, 0.1) 100%);
+  z-index: -1;
+}
+
+.pricingHeroContent {
+  animation: fadeIn 1s ease-in-out;
+}
+
+.pricingTitle {
+  position: relative;
+  display: inline-block;
+}
+
+.pricingTitle::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+  border-radius: 3px;
+}
+
+.breadcrumb {
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+.pricingContent {
+  animation: fadeInUp 1s ease-in-out;
+}
+
+.faqSection {
+  background-color: rgba(0, 102, 255, 0.03);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

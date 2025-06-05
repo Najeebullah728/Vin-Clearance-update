@@ -1,0 +1,281 @@
+/* Secure Chat Button Base Styles */
+.secureChatButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: none;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  font-family: inherit;
+  text-shadow: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Button Variants */
+.primary {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+  box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.25);
+}
+
+.primary:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  color: white; /* Ensure text stays white on hover */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px 0 rgba(59, 130, 246, 0.35);
+}
+
+.primary:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  color: white; /* Ensure text stays white on focus */
+}
+
+.primary:active {
+  background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+  color: white; /* Ensure text stays white when active */
+  transform: translateY(0);
+  box-shadow: 0 2px 8px 0 rgba(59, 130, 246, 0.3);
+}
+
+.secondary {
+  background-color: #f3f4f6;
+  color: #1f2937;
+  border: 1px solid #e5e7eb;
+}
+
+.secondary:hover {
+  background-color: #e5e7eb;
+  color: #1f2937; /* Ensure text stays dark on hover */
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.secondary:focus {
+  outline: 2px solid #6b7280;
+  outline-offset: 2px;
+  color: #1f2937; /* Ensure text stays dark on focus */
+}
+
+.secondary:active {
+  background-color: #d1d5db;
+  color: #1f2937; /* Ensure text stays dark when active */
+  transform: translateY(0);
+}
+
+.outline {
+  background: transparent;
+  color: #3b82f6;
+  border: 2px solid #3b82f6;
+}
+
+.outline:hover {
+  background-color: #3b82f6;
+  color: white; /* Ensure text becomes white on hover */
+  border-color: #3b82f6;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+}
+
+.outline:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  color: #3b82f6; /* Maintain original color on focus */
+}
+
+.outline:active {
+  background-color: #2563eb;
+  color: white; /* Ensure text is white when active */
+  transform: translateY(0);
+}
+
+.floating {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+  z-index: 1000;
+  animation: pulse 2s infinite;
+}
+
+.floating:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  color: white; /* Ensure text stays white on hover */
+  transform: scale(1.1);
+  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.5);
+  animation: none;
+}
+
+.floating:focus {
+  outline: 2px solid #10b981;
+  outline-offset: 4px;
+  color: white; /* Ensure text stays white on focus */
+}
+
+.floating:active {
+  background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+  color: white; /* Ensure text stays white when active */
+  transform: scale(1.05);
+}
+
+/* Button Sizes */
+.sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  min-height: 36px;
+}
+
+.md {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  min-height: 44px;
+}
+
+.lg {
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+  min-height: 52px;
+}
+
+/* Icon Styles */
+.iconContainer {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.securityIcon {
+  font-size: 0.75em;
+  opacity: 0.8;
+  margin-right: 0.25rem;
+}
+
+.chatIcon {
+  font-size: 1em;
+}
+
+.buttonText {
+  font-weight: inherit;
+}
+
+/* Tooltip */
+.tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #1f2937;
+  color: white;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #1f2937;
+}
+
+.tooltipIcon {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .secureChatButton {
+    transition: none;
+    animation: none;
+  }
+  
+  .secureChatButton:hover {
+    transform: none;
+  }
+  
+  .floating {
+    animation: none;
+  }
+  
+  .floating:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-contrast: high) {
+  .secureChatButton {
+    border: 2px solid currentColor;
+  }
+  
+  .primary,
+  .secondary,
+  .outline,
+  .floating {
+    border-width: 2px;
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .floating {
+    bottom: 1rem;
+    right: 1rem;
+    width: 56px;
+    height: 56px;
+  }
+  
+  .lg {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+/* Color inheritance prevention */
+.secureChatButton * {
+  color: inherit;
+}

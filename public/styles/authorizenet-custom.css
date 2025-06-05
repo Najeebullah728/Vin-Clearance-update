@@ -1,0 +1,919 @@
+/**
+ * VIN Clearance - Custom Authorize.Net Hosted Payment Page Styles
+ * Designed for modern, accessible, and responsive payment experience
+ * WCAG 2.1 AA Compliant
+ *
+ * This CSS file customizes the Authorize.Net Accept Hosted payment form
+ * to match the VIN Clearance website branding and user experience.
+ *
+ * Version: 1.1.0
+ * Last Updated: December 2024
+ */
+
+/* CSS Loading Indicator - This will help us verify if CSS is loading */
+body::after {
+  content: 'VIN Clearance CSS Loaded ✓' !important;
+  position: fixed !important;
+  bottom: 10px !important;
+  right: 10px !important;
+  background: var(--vc-success) !important;
+  color: white !important;
+  padding: 5px 10px !important;
+  border-radius: 5px !important;
+  font-size: 12px !important;
+  z-index: 9999 !important;
+  font-family: monospace !important;
+}
+
+/* ===== CSS VARIABLES ===== */
+:root {
+  /* VIN Clearance Brand Colors */
+  --vc-primary: #0066ff;
+  --vc-primary-dark: #0052cc;
+  --vc-primary-darker: #003d99;
+  --vc-primary-light: #66a3ff;
+  --vc-primary-lighter: #cce6ff;
+  --vc-secondary: #ffe600;
+  --vc-secondary-dark: #ccb800;
+  --vc-secondary-light: #fff066;
+  
+  /* Neutral Colors */
+  --vc-gray-50: #f9fafb;
+  --vc-gray-100: #f3f4f6;
+  --vc-gray-200: #e5e7eb;
+  --vc-gray-300: #d1d5db;
+  --vc-gray-400: #9ca3af;
+  --vc-gray-500: #6b7280;
+  --vc-gray-600: #4b5563;
+  --vc-gray-700: #374151;
+  --vc-gray-800: #1f2937;
+  --vc-gray-900: #111827;
+  
+  /* Semantic Colors */
+  --vc-success: #10b981;
+  --vc-success-light: #d1fae5;
+  --vc-warning: #f59e0b;
+  --vc-warning-light: #fef3c7;
+  --vc-error: #ef4444;
+  --vc-error-light: #fee2e2;
+  
+  /* Spacing */
+  --vc-space-1: 0.25rem;
+  --vc-space-2: 0.5rem;
+  --vc-space-3: 0.75rem;
+  --vc-space-4: 1rem;
+  --vc-space-5: 1.25rem;
+  --vc-space-6: 1.5rem;
+  --vc-space-8: 2rem;
+  --vc-space-10: 2.5rem;
+  --vc-space-12: 3rem;
+  
+  /* Border Radius */
+  --vc-radius-sm: 0.375rem;
+  --vc-radius-md: 0.5rem;
+  --vc-radius-lg: 0.75rem;
+  --vc-radius-xl: 1rem;
+  
+  /* Shadows */
+  --vc-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --vc-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --vc-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --vc-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  
+  /* Transitions */
+  --vc-transition: all 0.2s ease-in-out;
+  --vc-transition-fast: all 0.15s ease-in-out;
+  --vc-transition-slow: all 0.3s ease-in-out;
+  
+  /* Typography */
+  --vc-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --vc-font-size-xs: 0.75rem;
+  --vc-font-size-sm: 0.875rem;
+  --vc-font-size-base: 1rem;
+  --vc-font-size-lg: 1.125rem;
+  --vc-font-size-xl: 1.25rem;
+  --vc-font-size-2xl: 1.5rem;
+  --vc-font-size-3xl: 1.875rem;
+}
+
+/* ===== GLOBAL STYLES ===== */
+* {
+  box-sizing: border-box !important;
+}
+
+html {
+  scroll-behavior: smooth !important;
+}
+
+body {
+  font-family: var(--vc-font-family) !important;
+  line-height: 1.6 !important;
+  color: var(--vc-gray-800) !important;
+  background: linear-gradient(135deg, #e6f0ff 0%, #ffffff 100%) !important;
+  margin: 0 !important;
+  padding: var(--vc-space-4) !important;
+  min-height: 100vh !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Force override for Authorize.Net specific elements */
+body.AuthorizeNetPage,
+body[class*="authorize"],
+body[id*="authorize"] {
+  font-family: var(--vc-font-family) !important;
+  background: linear-gradient(135deg, #e6f0ff 0%, #ffffff 100%) !important;
+}
+
+/* Background Pattern */
+body::before {
+  content: '' !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-image: radial-gradient(var(--vc-primary) 1px, transparent 1px) !important;
+  background-size: 20px 20px !important;
+  opacity: 0.03 !important;
+  pointer-events: none !important;
+  z-index: -1 !important;
+}
+
+/* VIN Clearance Logo/Branding Area */
+body::after {
+  content: 'VIN Clearance - Secure Payment' !important;
+  position: fixed !important;
+  top: var(--vc-space-4) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  background: white !important;
+  color: var(--vc-primary) !important;
+  padding: var(--vc-space-2) var(--vc-space-6) !important;
+  border-radius: var(--vc-radius-lg) !important;
+  font-weight: 700 !important;
+  font-size: var(--vc-font-size-lg) !important;
+  box-shadow: var(--vc-shadow-lg) !important;
+  z-index: 1000 !important;
+  border: 2px solid var(--vc-primary-lighter) !important;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.AuthorizeNetSeal,
+.AuthorizeNetSeal_text,
+.AuthorizeNetSeal_logo,
+form,
+table,
+.main-container,
+#main_container,
+#payment_form,
+.payment-form,
+div[class*="container"],
+div[id*="container"],
+div[class*="form"],
+div[id*="form"] {
+  max-width: 600px !important;
+  width: 100% !important;
+  margin: var(--vc-space-8) auto !important;
+  background: white !important;
+  border-radius: var(--vc-radius-xl) !important;
+  box-shadow: var(--vc-shadow-xl) !important;
+  padding: var(--vc-space-8) !important;
+  border: 1px solid var(--vc-gray-200) !important;
+  position: relative !important;
+  overflow: visible !important;
+  margin-top: calc(var(--vc-space-8) + 60px) !important; /* Account for header */
+}
+
+/* More specific targeting for Authorize.Net containers */
+body > div,
+body > form,
+body > table,
+html > body > div:first-child,
+html > body > form:first-child {
+  max-width: 600px !important;
+  margin: var(--vc-space-8) auto !important;
+  background: white !important;
+  border-radius: var(--vc-radius-xl) !important;
+  box-shadow: var(--vc-shadow-xl) !important;
+  padding: var(--vc-space-8) !important;
+  border: 1px solid var(--vc-gray-200) !important;
+}
+
+/* Header Gradient */
+.main-container::before,
+form::before,
+table::before,
+#payment_form::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 5px !important;
+  background: linear-gradient(to right, var(--vc-primary), var(--vc-secondary)) !important;
+  z-index: 1 !important;
+  border-radius: var(--vc-radius-xl) var(--vc-radius-xl) 0 0 !important;
+}
+
+/* Container Hover Effect */
+.main-container:hover,
+form:hover,
+#payment_form:hover {
+  box-shadow: 0 25px 50px -12px rgba(0, 102, 255, 0.15) !important;
+  transform: translateY(-2px) !important;
+  transition: all 0.3s ease-out !important;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--vc-font-family) !important;
+  font-weight: 700 !important;
+  color: var(--vc-gray-800) !important;
+  margin-top: 0 !important;
+  margin-bottom: var(--vc-space-4) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.025em !important;
+}
+
+h1, .page-title, .form-title {
+  font-size: var(--vc-font-size-3xl) !important;
+  text-align: center !important;
+  margin-bottom: var(--vc-space-6) !important;
+  position: relative !important;
+}
+
+h1::after, .page-title::after, .form-title::after {
+  content: '' !important;
+  position: absolute !important;
+  bottom: calc(-1 * var(--vc-space-2)) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 3rem !important;
+  height: 0.25rem !important;
+  background: linear-gradient(to right, var(--vc-primary), var(--vc-secondary)) !important;
+  border-radius: var(--vc-radius-sm) !important;
+}
+
+h2, .section-title {
+  font-size: var(--vc-font-size-2xl) !important;
+  color: var(--vc-primary) !important;
+  margin-bottom: var(--vc-space-5) !important;
+}
+
+h3, .subsection-title {
+  font-size: var(--vc-font-size-xl) !important;
+  color: var(--vc-gray-800) !important;
+}
+
+p, span, div, td, th, .text {
+  font-family: var(--vc-font-family) !important;
+  color: var(--vc-gray-700) !important;
+  line-height: 1.6 !important;
+  font-size: var(--vc-font-size-base) !important;
+}
+
+/* Order Summary Styling */
+.order-summary, .payment-summary {
+  background: var(--vc-gray-50) !important;
+  border-radius: var(--vc-radius-lg) !important;
+  padding: var(--vc-space-6) !important;
+  margin-bottom: var(--vc-space-6) !important;
+  border: 1px solid var(--vc-gray-200) !important;
+}
+
+.order-summary h2, .payment-summary h2 {
+  color: var(--vc-primary) !important;
+  border-bottom: 2px solid var(--vc-primary-lighter) !important;
+  padding-bottom: var(--vc-space-2) !important;
+}
+
+/* ===== FORM ELEMENTS ===== */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="number"],
+input[type="month"],
+input[type="year"],
+select,
+textarea,
+.form-control,
+.input-field,
+input,
+select {
+  width: 100% !important;
+  padding: var(--vc-space-3) var(--vc-space-4) !important;
+  border: 2px solid var(--vc-primary) !important; /* Make it obvious when applied */
+  border-radius: var(--vc-radius-md) !important;
+  font-size: var(--vc-font-size-base) !important;
+  font-family: var(--vc-font-family) !important;
+  color: var(--vc-gray-800) !important;
+  background-color: #f0f8ff !important; /* Light blue background to show it's working */
+  transition: var(--vc-transition) !important;
+  box-shadow: var(--vc-shadow-sm) !important;
+  outline: none !important;
+  margin-bottom: var(--vc-space-4) !important;
+  min-height: 48px !important;
+  line-height: 1.5 !important;
+}
+
+/* Ultra-specific targeting for Authorize.Net inputs */
+body input,
+body select,
+body textarea,
+form input,
+form select,
+form textarea,
+table input,
+table select,
+div input,
+div select {
+  border: 2px solid var(--vc-primary) !important;
+  background-color: #f0f8ff !important;
+  font-family: var(--vc-font-family) !important;
+  padding: var(--vc-space-3) var(--vc-space-4) !important;
+  border-radius: var(--vc-radius-md) !important;
+}
+
+/* Input Focus States */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+input[type="month"]:focus,
+input[type="year"]:focus,
+select:focus,
+textarea:focus,
+.form-control:focus,
+.input-field:focus {
+  border-color: var(--vc-primary) !important;
+  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1), var(--vc-shadow-md) !important;
+  transform: translateY(-1px) !important;
+  background-color: #fafbff !important;
+}
+
+/* Input Hover States */
+input[type="text"]:hover,
+input[type="email"]:hover,
+input[type="tel"]:hover,
+input[type="password"]:hover,
+input[type="number"]:hover,
+input[type="month"]:hover,
+input[type="year"]:hover,
+select:hover,
+textarea:hover,
+.form-control:hover,
+.input-field:hover {
+  border-color: var(--vc-gray-400) !important;
+  box-shadow: var(--vc-shadow-md) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Input Placeholders */
+input::placeholder,
+textarea::placeholder,
+.form-control::placeholder {
+  color: var(--vc-gray-400) !important;
+  opacity: 0.8 !important;
+  font-style: italic !important;
+}
+
+/* Input Validation States */
+input.valid,
+select.valid,
+.form-control.valid {
+  border-color: var(--vc-success) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2310b981' viewBox='0 0 16 16'%3E%3Cpath d='M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 16px !important;
+}
+
+input.invalid,
+select.invalid,
+.form-control.invalid {
+  border-color: var(--vc-error) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23ef4444' viewBox='0 0 16 16'%3E%3Cpath d='M8 0a8 8 0 100 16A8 8 0 008 0zm0 14.5a6.5 6.5 0 110-13 6.5 6.5 0 010 13zm0-11a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 018 3.5zm0 8a1 1 0 100-2 1 1 0 000 2z'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 16px !important;
+}
+
+/* ===== LABELS ===== */
+label,
+.label,
+th {
+  font-family: var(--vc-font-family) !important;
+  font-weight: 600 !important;
+  color: var(--vc-gray-700) !important;
+  font-size: var(--vc-font-size-sm) !important;
+  margin-bottom: var(--vc-space-2) !important;
+  display: block !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+/* Required Field Indicators */
+label.required::after,
+.required::after {
+  content: " *" !important;
+  color: var(--vc-error) !important;
+  font-weight: 700 !important;
+}
+
+/* ===== BUTTONS ===== */
+button,
+input[type="submit"],
+input[type="button"],
+.button,
+.btn {
+  font-family: var(--vc-font-family) !important;
+  font-weight: 600 !important;
+  font-size: var(--vc-font-size-base) !important;
+  padding: var(--vc-space-4) var(--vc-space-8) !important;
+  border: none !important;
+  border-radius: var(--vc-radius-md) !important;
+  cursor: pointer !important;
+  transition: var(--vc-transition) !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: var(--vc-space-2) !important;
+  min-height: 48px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+/* Primary Button (Pay Button) - Ultra-specific targeting */
+button[type="submit"],
+input[type="submit"],
+.pay-button,
+.submit-button,
+.btn-primary,
+button,
+input[type="button"],
+body button,
+body input[type="submit"],
+body input[type="button"],
+form button,
+form input[type="submit"],
+form input[type="button"] {
+  background: linear-gradient(135deg, var(--vc-secondary) 0%, var(--vc-secondary-dark) 100%) !important; /* Yellow to make it obvious */
+  color: var(--vc-gray-800) !important;
+  box-shadow: var(--vc-shadow-lg) !important;
+  width: 100% !important;
+  margin-top: var(--vc-space-6) !important;
+  margin-bottom: var(--vc-space-4) !important;
+  font-size: var(--vc-font-size-lg) !important;
+  font-weight: 700 !important;
+  position: relative !important;
+  overflow: hidden !important;
+  border: 3px solid var(--vc-primary) !important; /* Blue border to make it obvious */
+  border-radius: var(--vc-radius-lg) !important;
+  padding: var(--vc-space-4) var(--vc-space-6) !important;
+  min-height: 60px !important;
+  font-family: var(--vc-font-family) !important;
+}
+
+/* Button Shine Effect */
+button[type="submit"]::before,
+input[type="submit"]::before,
+.pay-button::before,
+.submit-button::before,
+.btn-primary::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: -100% !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent) !important;
+  transition: left 0.5s ease !important;
+}
+
+button[type="submit"]:hover::before,
+input[type="submit"]:hover::before,
+.pay-button:hover::before,
+.submit-button:hover::before,
+.btn-primary:hover::before {
+  left: 100% !important;
+}
+
+button[type="submit"]:hover,
+input[type="submit"]:hover,
+.pay-button:hover,
+.submit-button:hover,
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--vc-primary-dark) 0%, var(--vc-primary-darker) 100%) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 25px rgba(0, 102, 255, 0.3) !important;
+  color: white !important;
+}
+
+button[type="submit"]:focus,
+input[type="submit"]:focus,
+.pay-button:focus,
+.submit-button:focus,
+.btn-primary:focus {
+  outline: 2px solid var(--vc-primary) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.2) !important;
+  color: white !important;
+}
+
+button[type="submit"]:active,
+input[type="submit"]:active,
+.pay-button:active,
+.submit-button:active,
+.btn-primary:active {
+  transform: translateY(0) !important;
+  box-shadow: var(--vc-shadow-md) !important;
+  color: white !important;
+}
+
+/* Loading State */
+button[type="submit"].loading,
+input[type="submit"].loading,
+.pay-button.loading,
+.submit-button.loading {
+  pointer-events: none !important;
+  opacity: 0.8 !important;
+}
+
+button[type="submit"].loading::after,
+input[type="submit"].loading::after,
+.pay-button.loading::after,
+.submit-button.loading::after {
+  content: '' !important;
+  position: absolute !important;
+  width: 20px !important;
+  height: 20px !important;
+  top: 50% !important;
+  left: 50% !important;
+  margin: -10px 0 0 -10px !important;
+  border: 2px solid transparent !important;
+  border-top-color: white !important;
+  border-radius: 50% !important;
+  animation: spin 1s linear infinite !important;
+}
+
+/* Secondary Buttons */
+button[type="button"],
+input[type="button"],
+.secondary-button {
+  background: var(--vc-gray-100) !important;
+  color: var(--vc-gray-700) !important;
+  border: 2px solid var(--vc-gray-300) !important;
+}
+
+button[type="button"]:hover,
+input[type="button"]:hover,
+.secondary-button:hover {
+  background: var(--vc-gray-200) !important;
+  border-color: var(--vc-gray-400) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: var(--vc-shadow-md) !important;
+}
+
+/* ===== TABLES ===== */
+table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin-bottom: var(--vc-space-6) !important;
+  background: white !important;
+  border-radius: var(--vc-radius-md) !important;
+  overflow: hidden !important;
+  box-shadow: var(--vc-shadow-sm) !important;
+}
+
+td, th {
+  padding: var(--vc-space-4) !important;
+  text-align: left !important;
+  border-bottom: 1px solid var(--vc-gray-200) !important;
+  vertical-align: top !important;
+}
+
+th {
+  background: var(--vc-gray-50) !important;
+  font-weight: 600 !important;
+  color: var(--vc-gray-800) !important;
+  border-bottom: 2px solid var(--vc-gray-300) !important;
+}
+
+tr:last-child td {
+  border-bottom: none !important;
+}
+
+tr:hover {
+  background: var(--vc-gray-50) !important;
+  transition: var(--vc-transition-fast) !important;
+}
+
+/* ===== SECURITY INDICATORS ===== */
+.security-badge,
+.ssl-badge,
+.authorize-net-seal {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: var(--vc-space-2) !important;
+  background: var(--vc-success-light) !important;
+  color: var(--vc-success) !important;
+  padding: var(--vc-space-2) var(--vc-space-4) !important;
+  border-radius: var(--vc-radius-md) !important;
+  font-size: var(--vc-font-size-sm) !important;
+  font-weight: 600 !important;
+  margin: var(--vc-space-4) 0 !important;
+  border: 1px solid var(--vc-success) !important;
+}
+
+.security-badge::before,
+.ssl-badge::before {
+  content: '🔒' !important;
+  font-size: var(--vc-font-size-base) !important;
+}
+
+/* ===== ERROR MESSAGES ===== */
+.error-message,
+.validation-error,
+.field-error {
+  background: var(--vc-error-light) !important;
+  color: var(--vc-error) !important;
+  padding: var(--vc-space-3) var(--vc-space-4) !important;
+  border-radius: var(--vc-radius-md) !important;
+  border: 1px solid var(--vc-error) !important;
+  margin: var(--vc-space-2) 0 !important;
+  font-size: var(--vc-font-size-sm) !important;
+  font-weight: 500 !important;
+}
+
+.error-message::before,
+.validation-error::before,
+.field-error::before {
+  content: '⚠️ ' !important;
+  margin-right: var(--vc-space-1) !important;
+}
+
+/* ===== SUCCESS MESSAGES ===== */
+.success-message,
+.confirmation-message {
+  background: var(--vc-success-light) !important;
+  color: var(--vc-success) !important;
+  padding: var(--vc-space-3) var(--vc-space-4) !important;
+  border-radius: var(--vc-radius-md) !important;
+  border: 1px solid var(--vc-success) !important;
+  margin: var(--vc-space-2) 0 !important;
+  font-size: var(--vc-font-size-sm) !important;
+  font-weight: 500 !important;
+}
+
+.success-message::before,
+.confirmation-message::before {
+  content: '✅ ' !important;
+  margin-right: var(--vc-space-1) !important;
+}
+
+/* ===== CARD TYPE INDICATORS ===== */
+.card-type-indicator,
+.payment-method-icon {
+  display: inline-block !important;
+  width: 32px !important;
+  height: 20px !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  margin-left: var(--vc-space-2) !important;
+  border-radius: var(--vc-radius-sm) !important;
+  border: 1px solid var(--vc-gray-300) !important;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out !important;
+}
+
+.slide-in {
+  animation: slideIn 0.5s ease-out !important;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  body {
+    padding: var(--vc-space-2) !important;
+  }
+
+  body::after {
+    font-size: var(--vc-font-size-base) !important;
+    padding: var(--vc-space-2) var(--vc-space-4) !important;
+    top: var(--vc-space-2) !important;
+  }
+
+  .main-container,
+  form,
+  #payment_form,
+  table {
+    max-width: 100% !important;
+    padding: var(--vc-space-6) !important;
+    margin-top: calc(var(--vc-space-6) + 50px) !important;
+    border-radius: var(--vc-radius-lg) !important;
+  }
+
+  h1, .page-title, .form-title {
+    font-size: var(--vc-font-size-2xl) !important;
+  }
+
+  h2, .section-title {
+    font-size: var(--vc-font-size-xl) !important;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"],
+  input[type="number"],
+  input[type="month"],
+  input[type="year"],
+  select,
+  textarea,
+  .form-control {
+    font-size: 16px !important; /* Prevent zoom on iOS */
+    padding: var(--vc-space-4) !important;
+  }
+
+  button[type="submit"],
+  input[type="submit"],
+  .pay-button,
+  .submit-button {
+    font-size: var(--vc-font-size-base) !important;
+    padding: var(--vc-space-4) var(--vc-space-6) !important;
+    min-height: 52px !important;
+  }
+
+  .order-summary,
+  .payment-summary {
+    padding: var(--vc-space-4) !important;
+  }
+
+  td, th {
+    padding: var(--vc-space-2) var(--vc-space-3) !important;
+    font-size: var(--vc-font-size-sm) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-container,
+  form,
+  #payment_form,
+  table {
+    padding: var(--vc-space-4) !important;
+    margin: var(--vc-space-2) !important;
+    margin-top: calc(var(--vc-space-4) + 50px) !important;
+  }
+
+  h1, .page-title, .form-title {
+    font-size: var(--vc-font-size-xl) !important;
+  }
+
+  .order-summary,
+  .payment-summary {
+    padding: var(--vc-space-3) !important;
+  }
+}
+
+/* ===== ACCESSIBILITY FEATURES ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-contrast: high) {
+  :root {
+    --vc-primary: #0052cc !important;
+    --vc-secondary: #ccb800 !important;
+    --vc-gray-300: #666666 !important;
+    --vc-gray-700: #000000 !important;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"],
+  input[type="number"],
+  input[type="month"],
+  input[type="year"],
+  select,
+  textarea,
+  .form-control {
+    border-width: 3px !important;
+  }
+
+  button[type="submit"],
+  input[type="submit"],
+  .pay-button,
+  .submit-button {
+    border: 3px solid white !important;
+  }
+}
+
+/* Focus indicators for keyboard navigation */
+*:focus-visible {
+  outline: 3px solid var(--vc-primary) !important;
+  outline-offset: 2px !important;
+  border-radius: var(--vc-radius-sm) !important;
+}
+
+/* Skip link for screen readers */
+.skip-link {
+  position: absolute !important;
+  top: -40px !important;
+  left: 6px !important;
+  background: var(--vc-primary) !important;
+  color: white !important;
+  padding: 8px !important;
+  text-decoration: none !important;
+  border-radius: var(--vc-radius-sm) !important;
+  z-index: 1000 !important;
+}
+
+.skip-link:focus {
+  top: 6px !important;
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 12pt !important;
+  }
+
+  body::before,
+  body::after {
+    display: none !important;
+  }
+
+  .main-container,
+  form,
+  #payment_form {
+    box-shadow: none !important;
+    border: 1px solid black !important;
+    background: white !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 20pt !important;
+  }
+
+  button,
+  input[type="submit"],
+  input[type="button"] {
+    display: none !important;
+  }
+
+  .security-badge,
+  .ssl-badge {
+    border: 1px solid black !important;
+    background: white !important;
+    color: black !important;
+  }
+}

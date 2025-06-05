@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="32px" height="32px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Vin Clearance Favicon</title>
+    <defs>
+        <linearGradient x1="0%" y1="0%" x2="100%" y2="100%" id="linearGradient-1">
+            <stop stop-color="#FFD700" offset="0%"></stop>
+            <stop stop-color="#FFA500" offset="50%"></stop>
+            <stop stop-color="#FF6B35" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="Favicon" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <rect id="Background" fill="url(#linearGradient-1)" x="0" y="0" width="32" height="32" rx="6"></rect>
+        <!-- Car silhouette -->
+        <path d="M6,18 L8,14 L10,12 L22,12 L24,14 L26,18 L26,22 L24,22 L24,20 L8,20 L8,22 L6,22 Z" id="Car-Body" fill="#FFFFFF"></path>
+        <!-- Car windows -->
+        <path d="M10,14 L22,14 L22,16 L10,16 Z" id="Car-Window" fill="url(#linearGradient-1)"></path>
+        <!-- Car wheels -->
+        <circle id="Wheel-1" fill="#333333" cx="11" cy="20" r="2"></circle>
+        <circle id="Wheel-2" fill="#333333" cx="21" cy="20" r="2"></circle>
+        <!-- Checkmark -->
+        <circle id="Check-Circle" fill="#00C851" cx="24" cy="8" r="4"></circle>
+        <path d="M22,8 L23.5,9.5 L26,7" id="Check" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+    </g>
+</svg>

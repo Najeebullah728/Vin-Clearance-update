@@ -1,0 +1,727 @@
+/* Enhanced Payment Form Container */
+.paymentForm {
+  max-width: 650px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 16px;
+  box-shadow:
+    0 10px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.paymentForm:hover {
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+/* Enhanced Payment Header */
+.paymentHeader {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 50%, #1e40af 100%);
+  color: white;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.paymentHeader::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/><circle cx="10" cy="50" r="0.5" fill="white" opacity="0.1"/><circle cx="90" cy="30" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+  pointer-events: none;
+}
+
+/* Amount Display */
+.amountDisplay {
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.amountLabel {
+  display: block;
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+
+.amountValue {
+  font-size: 3rem;
+  font-weight: 800;
+  display: block;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: -0.02em;
+}
+
+.paymentMethodPreview {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+}
+
+.cardIcon {
+  font-size: 1rem;
+}
+
+/* Enhanced Security Badges */
+.securityBadges {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.securityBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+}
+
+.securityBadge.active {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.securityBadge.inactive {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.securityBadge:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.securityIcon {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* Enhanced Form Styling */
+.form {
+  padding: 2.5rem;
+  background: linear-gradient(to bottom, #ffffff 0%, #fafbfc 100%);
+}
+
+.paymentSection {
+  margin-bottom: 2.5rem;
+}
+
+/* Enhanced Section Title */
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 3px solid #e5e7eb;
+  position: relative;
+}
+
+.sectionTitle::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+  border-radius: 2px;
+}
+
+.sectionIcon {
+  color: #3b82f6;
+  font-size: 1.25rem;
+}
+
+.loadingIcon {
+  color: #6b7280;
+  font-size: 1rem;
+  margin-left: auto;
+}
+
+/* Enhanced Payment Element Container */
+.paymentElementContainer {
+  background: #ffffff;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.paymentElementContainer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #3b82f6, #1d4ed8, #1e40af);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.paymentElementContainer:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.paymentElementContainer:focus-within::before {
+  opacity: 1;
+}
+
+/* Processing Message */
+.processingMessage {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  color: #1d4ed8;
+  font-weight: 500;
+  margin-top: 1rem;
+}
+
+.processingIcon {
+  color: #3b82f6;
+  font-size: 1rem;
+}
+
+/* Enhanced Error Message */
+.errorMessage {
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  border: 2px solid #fecaca;
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  color: #dc2626;
+  font-size: 0.875rem;
+  position: relative;
+  animation: slideIn 0.3s ease-out;
+}
+
+.errorContent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.errorIcon {
+  flex-shrink: 0;
+  font-size: 1.125rem;
+  margin-top: 0.125rem;
+}
+
+.errorText {
+  flex: 1;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.errorDismiss {
+  background: none;
+  border: none;
+  color: #dc2626;
+  font-size: 1.25rem;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.errorDismiss:hover {
+  background: rgba(220, 38, 38, 0.1);
+  transform: scale(1.1);
+}
+
+/* Enhanced Submit Button */
+.submitButton {
+  width: 100%;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 1.25rem 2rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 64px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.3);
+}
+
+.submitButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px -5px rgba(59, 130, 246, 0.5);
+}
+
+.submitButton:hover:not(:disabled)::before {
+  left: 100%;
+}
+
+.submitButton:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.3);
+}
+
+.submitButton:disabled {
+  background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.7;
+}
+
+.submitButton.loading {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  cursor: wait;
+}
+
+.buttonIcon {
+  font-size: 1.125rem;
+  transition: transform 0.2s ease;
+}
+
+.submitButton:hover:not(:disabled) .buttonIcon {
+  transform: scale(1.1);
+}
+
+/* Enhanced Payment Footer */
+.paymentFooter {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 2px solid #f3f4f6;
+}
+
+.securityInfo {
+  margin-bottom: 2rem;
+}
+
+.securityNote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+  border-radius: 8px;
+  border: 1px solid #bbf7d0;
+}
+
+.complianceInfo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  color: #6b7280;
+  padding: 0.75rem;
+  background: #f8fafc;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+
+.footerIcon {
+  color: #10b981;
+  font-size: 1rem;
+}
+
+.infoIcon {
+  color: #3b82f6;
+  font-size: 1rem;
+}
+
+.acceptedMethods {
+  text-align: center;
+}
+
+.methodsLabel {
+  display: block;
+  font-size: 0.875rem;
+  color: #6b7280;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.cardLogos {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  opacity: 0.8;
+}
+
+.cardLogo {
+  font-size: 1.75rem;
+  transition: all 0.2s ease;
+  cursor: help;
+}
+
+.cardLogo:hover {
+  transform: scale(1.2);
+  opacity: 1;
+}
+
+/* Enhanced Success Container */
+.successContainer {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+  border-radius: 16px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.successContainer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #10b981, #059669, #047857);
+}
+
+.successAnimation {
+  animation: successPulse 2s ease-in-out infinite;
+}
+
+.successIcon {
+  font-size: 5rem;
+  color: #10b981;
+  margin-bottom: 2rem;
+  filter: drop-shadow(0 4px 8px rgba(16, 185, 129, 0.3));
+}
+
+.successTitle {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #1f2937;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #1f2937 0%, #059669 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.successMessage {
+  font-size: 1.25rem;
+  color: #6b7280;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.successDetails {
+  background: rgba(16, 185, 129, 0.05);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+}
+
+.paymentMethodInfo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 1rem;
+}
+
+.redirectMessage {
+  font-size: 0.875rem;
+  color: #6b7280;
+  font-style: italic;
+  margin: 0;
+}
+
+/* Enhanced Responsive Design */
+@media (max-width: 768px) {
+  .paymentForm {
+    margin: 0 1rem;
+    border-radius: 12px;
+  }
+
+  .paymentHeader {
+    padding: 2rem 1.5rem;
+  }
+
+  .amountValue {
+    font-size: 2.25rem;
+  }
+
+  .securityBadges {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .securityBadge {
+    padding: 0.625rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .form {
+    padding: 2rem 1.5rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.25rem;
+  }
+
+  .paymentElementContainer {
+    padding: 1.5rem;
+  }
+
+  .submitButton {
+    font-size: 1rem;
+    padding: 1rem 1.5rem;
+    min-height: 56px;
+  }
+
+  .successContainer {
+    padding: 3rem 1.5rem;
+  }
+
+  .successTitle {
+    font-size: 1.875rem;
+  }
+
+  .successIcon {
+    font-size: 4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .paymentHeader {
+    padding: 1.5rem 1rem;
+  }
+
+  .amountValue {
+    font-size: 1.875rem;
+  }
+
+  .securityBadges {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .securityBadge {
+    padding: 0.5rem;
+    font-size: 0.6875rem;
+  }
+
+  .form {
+    padding: 1.5rem 1rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.125rem;
+  }
+
+  .paymentElementContainer {
+    padding: 1.25rem;
+  }
+
+  .errorMessage {
+    padding: 1rem;
+    font-size: 0.8125rem;
+  }
+
+  .securityNote {
+    font-size: 0.8125rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .complianceInfo {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .cardLogos {
+    gap: 1rem;
+  }
+
+  .cardLogo {
+    font-size: 1.5rem;
+  }
+
+  .successContainer {
+    padding: 2rem 1rem;
+  }
+
+  .successTitle {
+    font-size: 1.5rem;
+  }
+
+  .successIcon {
+    font-size: 3rem;
+  }
+
+  .successMessage {
+    font-size: 1rem;
+  }
+}
+
+/* Enhanced Focus States for Accessibility */
+.submitButton:focus {
+  outline: 3px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.errorDismiss:focus {
+  outline: 2px solid #dc2626;
+  outline-offset: 1px;
+}
+
+/* Enhanced Animations */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes successPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .paymentForm,
+  .submitButton,
+  .securityBadge,
+  .cardLogo,
+  .buttonIcon {
+    transition: none;
+  }
+
+  .animate-spin {
+    animation: none;
+  }
+
+  .successAnimation {
+    animation: none;
+  }
+
+  .submitButton::before {
+    display: none;
+  }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  .paymentForm {
+    border: 2px solid;
+  }
+
+  .securityBadge {
+    border-width: 2px;
+  }
+
+  .submitButton {
+    border: 2px solid;
+  }
+
+  .errorMessage {
+    border-width: 2px;
+  }
+}

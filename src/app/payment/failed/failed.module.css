@@ -1,0 +1,281 @@
+/* Payment Failed Page Styles */
+.failedPage {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fee2e2 0%, #fef2f2 100%);
+  padding: 2rem 0;
+}
+
+.failedContainer {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.failedHeader {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: white;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.failedIcon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  opacity: 0.9;
+}
+
+.failedTitle {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.failedSubtitle {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.failureDetails {
+  padding: 2rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.detailsTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.failureInfo {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+.failureMessage {
+  margin-bottom: 1rem;
+  color: #dc2626;
+  font-weight: 500;
+}
+
+.failureSuggestion {
+  color: #374151;
+}
+
+.nextSteps {
+  padding: 2rem;
+}
+
+.optionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.option:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+}
+
+.optionIcon {
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  background: #eff6ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3b82f6;
+  font-size: 1.25rem;
+}
+
+.optionContent {
+  flex: 1;
+}
+
+.optionContent h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.optionContent p {
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+
+.optionButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #3b82f6;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.optionButton:hover {
+  background: #2563eb;
+}
+
+.paymentTips ul {
+  list-style: disc;
+  margin-left: 1.5rem;
+  color: #6b7280;
+}
+
+.paymentTips li {
+  margin-bottom: 0.25rem;
+}
+
+.supportInfo {
+  background: #f9fafb;
+  padding: 1rem;
+  border-radius: 6px;
+  margin: 1rem 0;
+}
+
+.supportInfo p {
+  margin: 0.25rem 0;
+  color: #374151;
+}
+
+.securityNote {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 2rem;
+}
+
+.securityNote h3 {
+  color: #0369a1;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.securityNote p {
+  color: #0c4a6e;
+  margin: 0;
+}
+
+.actionSection {
+  padding: 2rem;
+  background: #f9fafb;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.homeButton,
+.retryButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 2rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.homeButton {
+  background: #6b7280;
+  color: white;
+}
+
+.homeButton:hover {
+  background: #4b5563;
+}
+
+.retryButton {
+  background: #dc2626;
+  color: white;
+}
+
+.retryButton:hover {
+  background: #b91c1c;
+}
+
+.buttonIcon {
+  font-size: 1rem;
+}
+
+.loadingContainer {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .failedPage {
+    padding: 1rem 0;
+  }
+  
+  .failedContainer {
+    margin: 0 1rem;
+  }
+  
+  .failedHeader {
+    padding: 2rem 1rem;
+  }
+  
+  .failedTitle {
+    font-size: 2rem;
+  }
+  
+  .failedIcon {
+    font-size: 3rem;
+  }
+  
+  .failureDetails,
+  .nextSteps {
+    padding: 1.5rem;
+  }
+  
+  .option {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .optionIcon {
+    align-self: center;
+  }
+  
+  .actionSection {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .homeButton,
+  .retryButton {
+    width: 100%;
+    max-width: 300px;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="60" cy="60" r="55" fill="#E6F0FF" />
+  <circle cx="60" cy="60" r="45" fill="#CCE0FF" />
+  <path d="M85 45H35C32.2386 45 30 47.2386 30 50V80C30 82.7614 32.2386 85 35 85H50L60 95L70 85H85C87.7614 85 90 82.7614 90 80V50C90 47.2386 87.7614 45 85 45Z" fill="#0066FF" />
+  <circle cx="45" cy="65" r="5" fill="white" />
+  <circle cx="60" cy="65" r="5" fill="white" />
+  <circle cx="75" cy="65" r="5" fill="white" />
+</svg>

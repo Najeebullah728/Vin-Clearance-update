@@ -1,0 +1,280 @@
+/* VIN Clearance Enhanced Payment Styling */
+/* This CSS provides maximum customization for the Authorize.Net payment experience */
+
+/* Primary VIN Clearance Brand Colors */
+:root {
+  --vin-primary: #1e40af;
+  --vin-primary-dark: #1e3a8a;
+  --vin-secondary: #3b82f6;
+  --vin-accent: #10b981;
+  --vin-success: #059669;
+  --vin-warning: #f59e0b;
+  --vin-error: #dc2626;
+  --vin-gray-50: #f9fafb;
+  --vin-gray-100: #f3f4f6;
+  --vin-gray-200: #e5e7eb;
+  --vin-gray-300: #d1d5db;
+  --vin-gray-600: #4b5563;
+  --vin-gray-700: #374151;
+  --vin-gray-800: #1f2937;
+  --vin-gray-900: #111827;
+}
+
+/* Enhanced Button Styling */
+.btn-primary {
+  background: linear-gradient(135deg, var(--vin-primary) 0%, var(--vin-secondary) 100%);
+  border: none;
+  border-radius: 0.75rem;
+  color: white;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px 0 rgba(30, 64, 175, 0.25);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--vin-primary-dark) 0%, var(--vin-primary) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px 0 rgba(30, 64, 175, 0.35);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Order Summary Styling */
+.order-summary {
+  background: linear-gradient(145deg, #ffffff 0%, var(--vin-gray-50) 100%);
+  border: 1px solid var(--vin-gray-200);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Payment Form Enhanced Styling */
+.payment-form-enhanced {
+  background: linear-gradient(145deg, #ffffff 0%, var(--vin-gray-50) 100%);
+  border: 1px solid var(--vin-gray-200);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Trust Indicators */
+.trust-indicator {
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  border: 1px solid #a7f3d0;
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.trust-indicator-icon {
+  color: var(--vin-success);
+  font-size: 1.25rem;
+}
+
+.trust-indicator-text {
+  color: var(--vin-gray-700);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.trust-indicator-subtext {
+  color: var(--vin-gray-600);
+  font-size: 0.75rem;
+  margin-top: 0.5rem;
+  line-height: 1.4;
+}
+
+/* Security Badges */
+.security-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  backdrop-filter: blur(10px);
+}
+
+/* Payment Header Styling */
+.payment-header {
+  background: linear-gradient(135deg, var(--vin-primary) 0%, var(--vin-secondary) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.payment-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+  opacity: 0.3;
+}
+
+/* Payment Iframe Container */
+.payment-iframe-container {
+  background: white;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--vin-gray-200);
+}
+
+/* Enhanced Form Inputs (for future use) */
+.form-input-enhanced {
+  border: 2px solid var(--vin-gray-200);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.form-input-enhanced:focus {
+  border-color: var(--vin-primary);
+  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+  outline: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .payment-header {
+    padding: 1rem;
+  }
+  
+  .security-badge {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+  }
+  
+  .btn-primary {
+    padding: 1rem;
+    font-size: 1rem;
+  }
+}
+
+/* Animation Classes */
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-up {
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* VIN Clearance Logo Enhancement */
+.vin-logo-text {
+  background: linear-gradient(135deg, var(--vin-primary) 0%, var(--vin-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+/* Payment Progress Indicator */
+.payment-progress {
+  background: linear-gradient(90deg, var(--vin-success) 0%, var(--vin-accent) 100%);
+  height: 4px;
+  border-radius: 2px;
+  animation: progress 2s ease-in-out;
+}
+
+@keyframes progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* Enhanced Card Styling */
+.payment-card {
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid var(--vin-gray-200);
+  border-radius: 1rem;
+  box-shadow: 
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.payment-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Status Indicators */
+.status-success {
+  color: var(--vin-success);
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+
+.status-processing {
+  color: var(--vin-primary);
+  background: #eff6ff;
+  border: 1px solid #93c5fd;
+}
+
+.status-error {
+  color: var(--vin-error);
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+}
+
+/* Custom Scrollbar */
+.payment-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.payment-container::-webkit-scrollbar-track {
+  background: var(--vin-gray-100);
+  border-radius: 4px;
+}
+
+.payment-container::-webkit-scrollbar-thumb {
+  background: var(--vin-gray-300);
+  border-radius: 4px;
+}
+
+.payment-container::-webkit-scrollbar-thumb:hover {
+  background: var(--vin-gray-400);
+}

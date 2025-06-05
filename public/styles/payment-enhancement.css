@@ -1,0 +1,258 @@
+/* VIN Clearance Payment Enhancement Styles */
+/* This file provides additional styling for the payment experience */
+
+/* Custom styles for iframe container */
+.payment-iframe-container {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* Enhanced payment form styling */
+.payment-form-enhanced {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* VIN Clearance brand colors */
+:root {
+  --vin-clearance-primary: #0066ff;
+  --vin-clearance-secondary: #ffe600;
+  --vin-clearance-success: #10b981;
+  --vin-clearance-warning: #f59e0b;
+  --vin-clearance-error: #ef4444;
+  --vin-clearance-gray-50: #f9fafb;
+  --vin-clearance-gray-100: #f3f4f6;
+  --vin-clearance-gray-200: #e5e7eb;
+  --vin-clearance-gray-300: #d1d5db;
+  --vin-clearance-gray-400: #9ca3af;
+  --vin-clearance-gray-500: #6b7280;
+  --vin-clearance-gray-600: #4b5563;
+  --vin-clearance-gray-700: #374151;
+  --vin-clearance-gray-800: #1f2937;
+  --vin-clearance-gray-900: #111827;
+}
+
+/* Payment header styling */
+.payment-header {
+  background: linear-gradient(135deg, var(--vin-clearance-primary) 0%, #1e40af 100%);
+  color: white;
+  padding: 1.5rem;
+  border-radius: 8px 8px 0 0;
+}
+
+.payment-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+}
+
+.payment-header p {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 0.875rem;
+}
+
+/* Security badges */
+.security-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Order summary styling */
+.order-summary {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--vin-clearance-gray-200);
+}
+
+.order-summary h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--vin-clearance-gray-900);
+  margin: 0 0 1rem 0;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--vin-clearance-gray-200);
+}
+
+.order-item:last-child {
+  border-bottom: none;
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: var(--vin-clearance-primary);
+}
+
+/* Trust indicators */
+.trust-indicator {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 6px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.trust-indicator-icon {
+  color: var(--vin-clearance-success);
+  font-size: 1.25rem;
+}
+
+.trust-indicator-text {
+  color: #065f46;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.trust-indicator-subtext {
+  color: #047857;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+/* Loading states */
+.loading-spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Button enhancements */
+.btn-primary {
+  background: linear-gradient(135deg, var(--vin-clearance-primary) 0%, #1e40af 100%);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .payment-form-enhanced {
+    padding: 1rem;
+  }
+  
+  .payment-header {
+    padding: 1rem;
+  }
+  
+  .payment-header h1 {
+    font-size: 1.25rem;
+  }
+  
+  .order-summary {
+    padding: 1rem;
+  }
+  
+  .security-badge {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.6875rem;
+  }
+}
+
+/* Accessibility enhancements */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus styles */
+.btn-primary:focus,
+button:focus,
+input:focus,
+select:focus {
+  outline: 2px solid var(--vin-clearance-primary);
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .payment-header {
+    background: #000;
+    color: #fff;
+  }
+  
+  .btn-primary {
+    background: #000;
+    border: 2px solid #fff;
+  }
+  
+  .order-summary {
+    border: 2px solid #000;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  .payment-form-enhanced {
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+  
+  .payment-header {
+    background: #000 !important;
+    color: #fff !important;
+  }
+  
+  .security-badge {
+    background: #f0f0f0 !important;
+    color: #000 !important;
+  }
+}
