@@ -79,7 +79,7 @@ NEXTAUTH_URL="http://localhost:3000"
 NEXTAUTH_SECRET="your-secret-key"
 
 # Admin Account
-ADMIN_EMAIL="anassheikh52422@yahooo.com"
+ADMIN_EMAIL="najeeb@yahooo.com"
 ADMIN_PASSWORD="D9&kLz@7!wXpQ4mR"
 
 # Stripe Payment Processing
